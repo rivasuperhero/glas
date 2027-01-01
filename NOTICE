@@ -1,0 +1,12 @@
+Glas — Copyright 2027 Glas contributors
+Licensed under Apache-2.0. See LICENSE.
+
+TinyASR runtime and en-ru-uk model, Apache-2.0
+https://github.com/dkaraush/tinyasr
+https://huggingface.co/TelegramMessenger/TinyASR
+See setup.sh for the pinned revisions. We redistribute the unmodified model.
+Silero VAD, MIT, Copyright (c) 2020-present Silero Team
+https://github.com/snakers4/silero-vad — see docs/Silero-LICENSE.
+
+Linux uses system Qt 6, KDE Frameworks, PipeWire, libsndfile and
+libsamplerate, which retain their respective licenses.

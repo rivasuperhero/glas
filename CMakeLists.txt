@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.22)
+project(glas LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Widgets DBus)
+find_package(KF6GlobalAccel REQUIRED)
+add_executable(glas main.cpp speech.cpp speech.h portal.h activation.h)
+target_include_directories(glas PRIVATE engine/include)
+target_link_libraries(glas PRIVATE Qt6::Widgets Qt6::DBus KF6::GlobalAccel
+    ${CMAKE_SOURCE_DIR}/engine/target/release/libtinyasr.a dl pthread m sndfile samplerate)
