@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="284" viewBox="0 0 1180 284" role="img" aria-label="Глас · Glas — Offline voice typing">
+  <defs>
+    <linearGradient id="night" x2="1" y2=".3">
+      <stop stop-color="#111923"/><stop offset="1" stop-color="#153437"/>
+    </linearGradient>
+    <linearGradient id="sound">
+      <stop stop-color="#74edc2" stop-opacity=".1"/><stop offset=".46" stop-color="#74edc2"/><stop offset="1" stop-color="#5caeda" stop-opacity=".25"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#abead6" opacity=".14"/></pattern>
+  </defs>
+  <rect width="1180" height="284" rx="26" fill="url(#night)"/>
+  <rect x="480" width="698" height="284" rx="26" fill="url(#grid)"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="64" y="67" font-size="17" font-weight="bold" letter-spacing="4" fill="#74edc2">OFFLINE VOICE TYPING</text>
+    <text x="58" y="169" font-size="92" font-weight="bold" fill="#f3f8fa">Глас<tspan font-size="55" font-weight="normal" fill="#a2bcc6"> / Glas</tspan></text>
+    <text x="64" y="229" font-size="22" fill="#c6d9e3">TinyASR   ·   RU   /   EN   /   UK</text>
+  </g>
+  <path d="M518 140v4m15-9v14m15-25v36m15-27v18m15-12v6m15-20v34m15-60v86m15-103v120m15-99v78m15-55v32m15-27v22m15-33v44m15-69v94m15-124v154m15-173v192m15-163v134m15-96v58m15-42v26m15-35v44m15-58v72m15-85v98m15-87v76m15-56v36m15-26v16m15-26v36m15-55v74m15-107v140m15-127v114m15-93v72m15-57v42m15-28v14m15-12v10m15-17v24m15-41v58m15-48v38m15-25v12m15-9v6m15-7v8m15-6v4m15-3v2" fill="none" stroke="url(#sound)" stroke-width="8" stroke-linecap="round"/>
+</svg>

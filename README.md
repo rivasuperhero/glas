@@ -1,7 +1,6 @@
 <div align="center">
-<img src="glas.svg" width="82" alt="Логотип Гласа">
+<img src="docs/banner.svg" width="100%" alt="Глас · Glas — локальная диктовка">
 
-# Глас · Glas
 
 **Говорите, пока курсор остаётся в нужном приложении.**  
 Локальная диктовка на русском, английском и украинском с [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR).
@@ -14,6 +13,16 @@
 
 <img src="docs/preview.png" width="540" alt="Окно диктовки с редактором текста и выбором языка">
 </div>
+
+## Выберите платформу
+
+| Платформа | Статус | Диктовка |
+|---|---|---|
+| [Arch Linux · KDE Plasma 6](docs/linux.md) | [Стабильный выпуск](https://github.com/rivasuperhero/glas/releases/tag/v0.1.0) | Meta + Alt + V |
+| [Windows x64](docs/ports.md) | Предварительная версия | Ctrl + Alt + V |
+| [macOS · Apple Silicon](docs/ports.md) | Предварительная версия | Control + Option + V |
+
+[Сборки Windows и macOS](https://github.com/rivasuperhero/glas/releases) · [Результаты тестов](https://github.com/rivasuperhero/glas/actions/workflows/ports.yml)
 
 ## От голоса к тексту
 
@@ -65,7 +74,14 @@ sudo pacman -S --needed qt6-base qt6-svg kglobalaccel pipewire-audio libsndfile 
 
 **Как измеряли.** Arch Linux, AMD Ryzen 7 5700X3D, 4 потока TinyASR.
 Пять запусков CLI с загрузкой модели на [английской записи длительностью 11 с](https://github.com/ggml-org/whisper.cpp/blob/master/samples/jfk.wav).
-Медиана **2,283 с** (в 4,82 раза быстрее длительности записи), максимальный RSS **105,2 МиБ**.
+Доступ к ядрам ограничивали через `taskset`, число потоков движка оставалось одинаковым.
+
+| Доступно процессу | Медиана | Скорость относительно реального времени | Пиковая RSS |
+|---|---:|---:|---:|
+| Без ограничения | 2,283 с | 4,82× | 105,2 МиБ |
+| Два физических ядра | 3,107 с | 3,54× | 104,8 МиБ |
+| Одно ядро | 5,597 с | 1,97× | 106,7 МиБ |
+
 В запущенном графическом приложении отдельно наблюдалось около 199 МиБ RSS.
 Это ориентиры для одной машины. Минимальный процессор и объём памяти всей системы не тестировались.
 
