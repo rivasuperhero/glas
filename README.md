@@ -22,7 +22,17 @@
 | [Windows x64](docs/ports.md) | Предварительная версия | Ctrl + Alt + V |
 | [macOS · Apple Silicon](docs/ports.md) | Предварительная версия | Control + Option + V |
 
-[Сборки Windows и macOS](https://github.com/rivasuperhero/glas/releases) · [Результаты тестов](https://github.com/rivasuperhero/glas/actions/workflows/ports.yml)
+[Сборки Windows и macOS](https://github.com/rivasuperhero/glas/releases/tag/v0.2.0-beta.1) · [Результаты тестов](https://github.com/rivasuperhero/glas/actions/workflows/ports.yml)
+
+**Размер пакетов** с моделями, без системных зависимостей
+
+| Скачать | Архив | После распаковки |
+|---|---:|---:|
+| [Linux x86_64](https://github.com/rivasuperhero/glas/releases/download/v0.1.0/glas-0.1.0-arch-x86_64.tar.gz) | 34,8 МиБ | 42 МиБ |
+| [Windows x64](https://github.com/rivasuperhero/glas/releases/download/v0.2.0-beta.1/glas-windows-x64.zip) | 54,6 МиБ | 91,1 МиБ |
+| [macOS arm64](https://github.com/rivasuperhero/glas/releases/download/v0.2.0-beta.1/glas-macos-arm64.zip) | 54,0 МиБ | 88,3 МиБ |
+
+[Тесты Windows и macOS](https://github.com/rivasuperhero/glas/actions/runs/53065478294) проверяют сборку и распознавание WAV. Доступ к микрофону и горячие клавиши на этих платформах ещё требуют ручной проверки. Бета-сборки без сертификата издателя.
 
 ## От голоса к тексту
 
