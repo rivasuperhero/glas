@@ -1,8 +1,13 @@
-#include "activation.h"
-#include "speech.h"
-#include "portal.h"
+#include "paths.h"
 #include <QtWidgets>
+#include "speech.h"
+#ifdef GLAS_PORT
+#include "hotkey.h"
+#else
+#include "activation.h"
+#include "portal.h"
 #include <KGlobalAccel>
+#endif
 
 int main(int argc, char **argv) {
     if (argc==4 && QByteArray(argv[1])=="--file") {
@@ -20,22 +25,26 @@ int main(int argc, char **argv) {
     app.setDesktopFileName("glas");
     app.setApplicationDisplayName("Глас");
     app.setStyle("Fusion");
-    QIcon logo(app.applicationDirPath()+"/../glas.svg");
+    QIcon logo(resources()+"glas.svg");
     app.setWindowIcon(logo);
     QSettings prefs;
+#ifndef GLAS_PORT
     auto bus=QDBusConnection::sessionBus();
     if (!bus.registerService("org.local.Glas")) {
         bus.send(QDBusMessage::createMethodCall("org.local.Glas","/Window","org.local.Glas","show"));
         return 0;
     }
+#endif
     class Window : public QWidget {
         void closeEvent(QCloseEvent *e) override {
             if (QSystemTrayIcon::isSystemTrayAvailable()) { hide(); e->ignore(); }
             else QApplication::quit();
         }
     } win;
+#ifndef GLAS_PORT
     Activation activation;
     bus.registerObject("/Window","org.local.Glas",&activation,QDBusConnection::ExportAllSlots);
+#endif
     win.resize(610,530);
     win.setWindowTitle("Глас • Диктовка");
     win.setStyleSheet(R"(
@@ -121,10 +130,13 @@ int main(int argc, char **argv) {
     note->setWordWrap(true);
     layout->addWidget(note);
     QObject::connect(settings,&QPushButton::toggled,hints,&QWidget::setVisible);
+#ifndef GLAS_PORT
     QObject::connect(settings,&QPushButton::toggled,paste,&QWidget::setVisible);
+#endif
     QObject::connect(hints,&QLineEdit::editingFinished,[&]{prefs.setValue("terms",hints->text());});
     QObject::connect(lang,&QComboBox::currentIndexChanged,[&]{prefs.setValue("language",lang->currentData());});
 
+#ifndef GLAS_PORT
     Portal portal;
     QObject::connect(paste,&QCheckBox::clicked,[&](bool on){
         if (on) {
@@ -136,12 +148,15 @@ int main(int argc, char **argv) {
         paste->setChecked(enabled);
         state->setText(enabled ? "Автовставка включена до выхода из приложения" : "Автовставка выключена");
     });
+#endif
     QMenu menu;
     QSystemTrayIcon tray(logo);
     tray.setToolTip("Глас");
     tray.setContextMenu(&menu);
     auto show=[&]{win.showNormal();win.raise();win.activateWindow();};
+#ifndef GLAS_PORT
     QObject::connect(&activation,&Activation::requested,&win,show);
+#endif
     menu.addAction("Открыть Глас",show);
     auto toggle=menu.addAction("Начать диктовку");
     menu.addSeparator();
@@ -153,23 +168,37 @@ int main(int argc, char **argv) {
     auto shortcut=new QAction("Начать или завершить диктовку",&win);
     shortcut->setObjectName("dictate");
     shortcut->setAutoRepeat(false);
+#ifndef GLAS_PORT
     auto accel=KGlobalAccel::self();
     QList<QKeySequence> keys{QKeySequence("Meta+Alt+V")};
     accel->setDefaultShortcut(shortcut,keys);
     accel->setShortcut(shortcut,keys);
+#else
+    Hotkey global(shortcut);
+#endif
     Speech engine;
     bool busy=false, live=false, external=false;
     auto label=[&]{
+#ifdef GLAS_PORT
+#ifdef Q_OS_MACOS
+        QString key=global.ok ? "⌃⌥V" : "";
+#else
+        QString key=global.ok ? "Ctrl+Alt+V" : "";
+#endif
+#else
         auto key=accel->shortcut(shortcut).value(0).toString();
+#endif
         QString text=busy ? (live ? "Остановить" : "Отменить") : "Начать диктовку";
         toggle->setText(text);
         if (!key.isEmpty() && (!busy || live)) text+="    "+key;
         record->setText(text);
     };
     label();
+#ifndef GLAS_PORT
     QObject::connect(accel,&KGlobalAccel::globalShortcutChanged,&win,[&](QAction *a,const QKeySequence &){
         if (a==shortcut) label();
     });
+#endif
     auto lock=[&](bool value){
         busy=value;
         for (auto w: QList<QWidget*>{lang,hints,copy,clear,file,paste}) w->setEnabled(!busy);
@@ -236,6 +265,7 @@ int main(int argc, char **argv) {
             status="Файл распознан";
             if (live) {
                 auto text=engine.result;
+#ifndef GLAS_PORT
                 QDBusInterface klipper("org.kde.klipper","/klipper","org.kde.klipper.klipper");
                 bool ok=klipper.isValid() && klipper.call("setClipboardContents",text).type()==QDBusMessage::ReplyMessage;
                 if (!ok) app.clipboard()->setText(text);
@@ -249,6 +279,10 @@ int main(int argc, char **argv) {
                         if (current.isValid() && current.value()==text) portal.paste();
                     });
                 }
+#else
+                app.clipboard()->setText(text);
+                status="Текст скопирован";
+#endif
             }
         }
         state->setText(status);

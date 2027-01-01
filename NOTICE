@@ -10,3 +10,10 @@ https://github.com/snakers4/silero-vad — see docs/Silero-LICENSE.
 
 Linux uses system Qt 6, KDE Frameworks, PipeWire, libsndfile and
 libsamplerate, which retain their respective licenses.
+
+Windows and macOS ports include miniaudio 0.11.23 (MIT-0, David Reid).
+Qt 6.8.3 is dynamically linked under LGPL-3.0. Qt is copyright of The Qt
+Company Ltd and other contributors. You may replace the Qt libraries and
+reverse engineer for debugging modifications to them. See docs for licenses.
+Qt source for this build is available at
+https://download.qt.io/archive/qt/6.8/6.8.3/single/

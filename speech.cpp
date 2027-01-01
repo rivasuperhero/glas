@@ -7,8 +7,13 @@
 #include <QJsonObject>
 #include <QProcess>
 #include <cmath>
+#include "paths.h"
+#ifdef GLAS_PORT
+#include "portable.h"
+#else
 #include <sndfile.h>
 #include <samplerate.h>
+#endif
 
 Speech::~Speech() {
     stop();
@@ -42,7 +47,7 @@ static QStringList words(QJsonValue value) {
 QString Speech::decode() {
     char err[512]{};
     if (!model) {
-        auto dir = QCoreApplication::applicationDirPath().toUtf8() + "/../models/";
+        auto dir = resources().toUtf8() + "models/";
         model = tinyasr_load_file(dir+"en-ru-uk.tzf", dir+"silero_vad.onnx", err, sizeof err);
         if (!model) return "Ошибка загрузки TinyASR. " + QString::fromUtf8(err);
         tinyasr_set_threads(model, 4);
@@ -69,6 +74,17 @@ QString Speech::decode() {
         }
         if (changed) emit preview((committed + partial).join(' '));
     };
+#ifdef GLAS_PORT
+    auto failure=readAudio(path,stopping,[&](const float *pcm,size_t n){
+        if (live) {
+            float peak=0;
+            for (size_t i=0;i<n;++i) peak=std::max(peak,std::abs(pcm[i]));
+            emit level(int(std::min(1.f,peak*4)*100));
+        }
+        update(tinyasr_session_push(session.get(),pcm,n));
+    });
+    if (!failure.isEmpty()) return failure;
+#else
     if (!live) {
         SF_INFO info{};
         std::unique_ptr<SNDFILE, decltype(&sf_close)> input(
@@ -152,6 +168,7 @@ QString Speech::decode() {
         if (!stopping)
             return "Микрофон недоступен. " + QString::fromUtf8(source.readAllStandardError()).trimmed().left(180);
     }
+#endif
     update(tinyasr_session_finish(session.get()));
     result = committed.join(' ').trimmed();
     return result.isEmpty() ? "Речь не обнаружена" : QString();
